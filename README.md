@@ -2,6 +2,12 @@
 
 # myAmei | Real-Time Rain System
 
+## Open the public project
+
+Install **Unreal Engine 5.8 and Git LFS**, clone this repository, run `git lfs pull`, then open `myAmei.uproject`. The default map is `Content/Portfolio/RainReview.umap`. Inspect the actual Blueprint, Niagara, material and render-target assets. The screenshot shows the full courtyard; the public review map uses primitives, generated textures and a wetness debug surface, without the commercial art, production character or recordings.
+
+[Architecture](Docs/Architecture.md) ? [Asset manifest](Docs/AssetManifest.md) ? [Dependencies and substitutions](Docs/Dependencies.md) ? [Validation](Docs/Verification.md)
+
 A first-person rain system in Unreal Engine 5.8, built with Niagara, Blueprints, and HLSL. A single rain intensity drives three representations of water: particles in the air, wetness on surfaces, and droplets on the lens. The same input drives the transition from an overcast sky to a thunderstorm.
 
 - **Precipitation:** particle rain and splashes, spline-based runoff along eaves.
@@ -36,10 +42,10 @@ A first-person rain system in Unreal Engine 5.8, built with Niagara, Blueprints,
 
 ## Audio and movement
 
-**Rain and thunder:** rain controls the level of a continuous ambience loop. Distant thunder fades in with storm activity, while an individual strike schedules its own report after `distance / 343 m/s`, plus a small timing variation. A flash about a kilometre away is heard roughly three seconds later.
+**Rain and thunder:** rain controls the level of a continuous ambience loop. Distant thunder fades in with storm activity, while an individual strike schedules its own report after distance divided by a configurable propagation speed, plus a small timing variation.
 
 **Wet footsteps:** foot-contact notifications keep splashes in step with walk and sprint animations. A notification checks rain, movement, and grounded state, then traces downward from the foot before cycling through puddle samples. This tests physical contact, not the rendered wetness mask.
 
 ## Third-party assets
 
-This portfolio presents the rain rendering and integration work. The courtyard uses third-party environment art, and the wet footsteps use puddle recordings from Ultra Dynamic Sky. The Unreal level and third-party source assets are not distributed.
+This portfolio presents the rain rendering and integration work. The courtyard uses third-party environment art, and the wet footsteps use puddle recordings from Ultra Dynamic Sky. The original courtyard level and third-party source assets are not distributed.

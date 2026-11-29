@@ -1,0 +1,353 @@
+[
+  {
+    "node": "K2Node_FunctionEntry_0",
+    "type": "|UpdateWalkSprint",
+    "xy": {
+      "x": 0,
+      "y": 0
+    },
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "then",
+        "type": "执行",
+        "default": "",
+        "links": [
+          {
+            "node": "K2Node_VariableSet_2",
+            "pinIndex": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node": "K2Node_VariableSet_2",
+    "type": "|SetbUseControllerRotationYaw",
+    "xy": {
+      "x": 280,
+      "y": 0
+    },
+    "inputs": [
+      {
+        "name": "execute",
+        "type": "执行",
+        "default": "",
+        "links": [
+          {
+            "node": "K2Node_FunctionEntry_0",
+            "pinIndex": 0
+          }
+        ]
+      },
+      {
+        "name": "bUseControllerRotationYaw",
+        "type": "布尔",
+        "default": "true",
+        "links": []
+      }
+    ],
+    "outputs": [
+      {
+        "name": "then",
+        "type": "执行",
+        "default": "",
+        "links": [
+          {
+            "node": "K2Node_VariableSet_3",
+            "pinIndex": 0
+          }
+        ]
+      },
+      {
+        "name": "Output_Get",
+        "type": "布尔",
+        "default": "false",
+        "links": []
+      }
+    ]
+  },
+  {
+    "node": "K2Node_CallFunction_6",
+    "type": "游戏|GetPlayerController",
+    "xy": {
+      "x": 560,
+      "y": 0
+    },
+    "inputs": [
+      {
+        "name": "PlayerIndex",
+        "type": "整数",
+        "default": "0",
+        "links": []
+      }
+    ],
+    "outputs": [
+      {
+        "name": "ReturnValue",
+        "type": "玩家控制器 对象引用",
+        "default": "",
+        "links": [
+          {
+            "node": "K2Node_CallFunction_7",
+            "pinIndex": 0
+          },
+          {
+            "node": "K2Node_CallFunction_8",
+            "pinIndex": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node": "K2Node_CallFunction_7",
+    "type": "游戏|玩家|IsInputKeyDown",
+    "xy": {
+      "x": 840,
+      "y": 0
+    },
+    "inputs": [
+      {
+        "name": "self",
+        "type": "玩家控制器 对象引用",
+        "default": "",
+        "links": [
+          {
+            "node": "K2Node_CallFunction_6",
+            "pinIndex": 0
+          }
+        ]
+      },
+      {
+        "name": "Key",
+        "type": "键 结构",
+        "default": "LeftShift",
+        "links": []
+      }
+    ],
+    "outputs": [
+      {
+        "name": "ReturnValue",
+        "type": "布尔",
+        "default": "false",
+        "links": [
+          {
+            "node": "K2Node_CommutativeAssociativeBinaryOperator_1",
+            "pinIndex": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node": "K2Node_CallFunction_8",
+    "type": "游戏|玩家|IsInputKeyDown",
+    "xy": {
+      "x": 1120,
+      "y": 0
+    },
+    "inputs": [
+      {
+        "name": "self",
+        "type": "玩家控制器 对象引用",
+        "default": "",
+        "links": [
+          {
+            "node": "K2Node_CallFunction_6",
+            "pinIndex": 0
+          }
+        ]
+      },
+      {
+        "name": "Key",
+        "type": "键 结构",
+        "default": "RightShift",
+        "links": []
+      }
+    ],
+    "outputs": [
+      {
+        "name": "ReturnValue",
+        "type": "布尔",
+        "default": "false",
+        "links": [
+          {
+            "node": "K2Node_CommutativeAssociativeBinaryOperator_1",
+            "pinIndex": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node": "K2Node_CommutativeAssociativeBinaryOperator_1",
+    "type": "数学|布尔|ORBoolean",
+    "xy": {
+      "x": 1400,
+      "y": 0
+    },
+    "inputs": [
+      {
+        "name": "A",
+        "type": "布尔",
+        "default": "false",
+        "links": [
+          {
+            "node": "K2Node_CallFunction_7",
+            "pinIndex": 0
+          }
+        ]
+      },
+      {
+        "name": "B",
+        "type": "布尔",
+        "default": "false",
+        "links": [
+          {
+            "node": "K2Node_CallFunction_8",
+            "pinIndex": 0
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "ReturnValue",
+        "type": "布尔",
+        "default": "false",
+        "links": [
+          {
+            "node": "K2Node_CallFunction_9",
+            "pinIndex": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node": "K2Node_VariableGet_1",
+    "type": "|GetCharacterMovement",
+    "xy": {
+      "x": 1680,
+      "y": 0
+    },
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "CharacterMovement",
+        "type": "角色移动组件 对象引用",
+        "default": "",
+        "links": [
+          {
+            "node": "K2Node_VariableSet_3",
+            "pinIndex": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node": "K2Node_CallFunction_9",
+    "type": "数学|浮点数|SelectFloat",
+    "xy": {
+      "x": 1960,
+      "y": 0
+    },
+    "inputs": [
+      {
+        "name": "A",
+        "type": "浮点（双精度）",
+        "default": "600.0",
+        "links": []
+      },
+      {
+        "name": "B",
+        "type": "浮点（双精度）",
+        "default": "150.0",
+        "links": []
+      },
+      {
+        "name": "bPickA",
+        "type": "布尔",
+        "default": "false",
+        "links": [
+          {
+            "node": "K2Node_CommutativeAssociativeBinaryOperator_1",
+            "pinIndex": 0
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "ReturnValue",
+        "type": "浮点（双精度）",
+        "default": "0.0",
+        "links": [
+          {
+            "node": "K2Node_VariableSet_3",
+            "pinIndex": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node": "K2Node_VariableSet_3",
+    "type": "|SetMaxWalkSpeed",
+    "xy": {
+      "x": 2240,
+      "y": 0
+    },
+    "inputs": [
+      {
+        "name": "execute",
+        "type": "执行",
+        "default": "",
+        "links": [
+          {
+            "node": "K2Node_VariableSet_2",
+            "pinIndex": 0
+          }
+        ]
+      },
+      {
+        "name": "MaxWalkSpeed",
+        "type": "浮点（单精度）",
+        "default": "0.0",
+        "links": [
+          {
+            "node": "K2Node_CallFunction_9",
+            "pinIndex": 0
+          }
+        ]
+      },
+      {
+        "name": "self",
+        "type": "角色移动组件 对象引用",
+        "default": "",
+        "links": [
+          {
+            "node": "K2Node_VariableGet_1",
+            "pinIndex": 0
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "then",
+        "type": "执行",
+        "default": "",
+        "links": []
+      },
+      {
+        "name": "Output_Get",
+        "type": "浮点（单精度）",
+        "default": "0.0",
+        "links": []
+      }
+    ]
+  }
+]
