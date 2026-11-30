@@ -2,11 +2,15 @@
 
 # myAmei | Real-Time Rain System
 
-## Open the public project
+## Running the project
 
-Install **Unreal Engine 5.8 and Git LFS**, clone this repository, run `git lfs pull`, then open `myAmei.uproject`. The default map is `Content/Portfolio/RainReview.umap`. Inspect the actual Blueprint, Niagara, material and render-target assets. The screenshot shows the full courtyard; the public review map uses primitives, generated textures and a wetness debug surface, without the commercial art, production character or recordings.
+1. Install Git LFS, clone this repository, and run `git lfs pull` from the repository root.
+2. Open `myAmei.uproject` in **Unreal Engine 5.8**. The project loads `Content/Portfolio/RainReview.umap` by default; no scene setup is needed.
+3. Select `Weather controls` in the Outliner, set `Rain Amount` (0–1) in Details, then click **Play**. Try `0` and `1` in separate runs to compare drop density and the ground wetness mask under the canopy.
 
-[Architecture](Docs/Architecture.md) ? [Asset manifest](Docs/AssetManifest.md) ? [Dependencies and substitutions](Docs/Dependencies.md) ? [Validation](Docs/Verification.md)
+The public map demonstrates rain on simple geometry. The full courtyard shown below and the rain and thunder recordings are not included.
+
+[Architecture](Docs/Architecture.md) · [Asset manifest](Docs/AssetManifest.md) · [Dependencies and substitutions](Docs/Dependencies.md) · [Validation](Docs/Verification.md)
 
 A first-person rain system in Unreal Engine 5.8, built with Niagara, Blueprints, and HLSL. A single rain intensity drives three representations of water: particles in the air, wetness on surfaces, and droplets on the lens. The same input drives the transition from an overcast sky to a thunderstorm.
 

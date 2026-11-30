@@ -2,9 +2,13 @@
 
 # myAmei — 实时雨天系统
 
-## 公开工程：如何审阅
+## 运行
 
-安装 **UE 5.8 和 Git LFS**，克隆本仓库，执行 `git lfs pull`，再打开根目录的 `myAmei.uproject`。默认关卡为 `Content/Portfolio/RainReview.umap`。工程内有可直接查看的蓝图、Niagara、材质和 RT。下图来自完整版庭院；公开关卡使用基础几何、替代纹理和湿润调试材质，不含付费美术、原生产角色和录音。
+1. 安装 Git LFS，克隆本仓库，在仓库根目录执行 `git lfs pull`。
+2. 用 **Unreal Engine 5.8** 打开 `myAmei.uproject`。项目默认加载 `Content/Portfolio/RainReview.umap`，不用另建场景。
+3. 在大纲中选中 `Weather controls`，在细节面板调整 `Rain Amount`（0–1），然后点击 **播放（Play）**。可分别设为 `0` 和 `1`，对比雨滴密度与檐下地面的湿润遮罩。
+
+公开关卡用基础几何展示雨效，不含截图中的完整庭院和雨声、雷声录音。
 
 [技术导读](Docs/Architecture.md) · [完整资产清单](Docs/AssetManifest.md) · [缺失引用与替代资源](Docs/Dependencies.md) · [验证结果](Docs/Verification.md)
 
