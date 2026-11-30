@@ -2,16 +2,6 @@
 
 # myAmei | Real-Time Rain System
 
-## Running the project
-
-1. Install Git LFS, clone this repository, and run `git lfs pull` from the repository root.
-2. Open `myAmei.uproject` in **Unreal Engine 5.8**. The project loads `Content/Portfolio/RainReview.umap` by default; no scene setup is needed.
-3. Select `Weather controls` in the Outliner, set `Rain Amount` (0–1) in Details, then click **Play**. Try `0` and `1` in separate runs to compare drop density and the ground wetness mask under the canopy.
-
-The public map demonstrates rain on simple geometry. The full courtyard shown below and the rain and thunder recordings are not included.
-
-[Architecture](Docs/Architecture.md) · [Asset manifest](Docs/AssetManifest.md) · [Dependencies and substitutions](Docs/Dependencies.md) · [Validation](Docs/Verification.md)
-
 A first-person rain system in Unreal Engine 5.8, built with Niagara, Blueprints, and HLSL. A single rain intensity drives three representations of water: particles in the air, wetness on surfaces, and droplets on the lens. The same input drives the transition from an overcast sky to a thunderstorm.
 
 - **Precipitation:** particle rain and splashes, spline-based runoff along eaves.
@@ -49,6 +39,14 @@ A first-person rain system in Unreal Engine 5.8, built with Niagara, Blueprints,
 **Rain and thunder:** rain controls the level of a continuous ambience loop. Distant thunder fades in with storm activity, while an individual strike schedules its own report after distance divided by a configurable propagation speed, plus a small timing variation.
 
 **Wet footsteps:** foot-contact notifications keep splashes in step with walk and sprint animations. A notification checks rain, movement, and grounded state, then traces downward from the foot before cycling through puddle samples. This tests physical contact, not the rendered wetness mask.
+
+## Run the game
+
+1. Install Git LFS, clone this repository, and run `git lfs pull` from the repository root.
+2. Open `myAmei.uproject` in **Unreal Engine 5.8**. The project loads `Content/Portfolio/RainReview.umap` by default; no scene setup is needed.
+3. Select `Weather controls` in the Outliner, set `Rain Amount` (0–1) in Details, then click **Play**. Try `0` and `1` in separate runs to compare drop density and the ground wetness mask under the canopy.
+
+The public map uses simple geometry and a grayscale wetness mask. It does not include the full courtyard pictured above, the production character, or the rain and thunder recordings.
 
 ## Third-party assets
 
